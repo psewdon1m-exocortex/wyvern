@@ -123,8 +123,18 @@ def main(args):
             run([sys.executable, 'scripts/security-scan.py', '--image-archive', str(archive)])
             scanner = (ROOT / '.release/trivy.image').read_text().strip()
             contract.require(re.fullmatch(r'ghcr.io/aquasecurity/trivy@sha256:[a-f0-9]{64}', scanner), 'Unpinned security scanner')
-            run(['docker', 'run', '--rm', '-v', temporary + ':/scan', '-v', 'wyvern-trivy-cache:/root/.cache/trivy', scanner,
-                 'image', '--input', '/scan/image.tar', '--scanners', 'vuln,secret', '--severity', 'HIGH,CRITICAL', '--exit-code', '1', '--no-progress', '--format', 'json', '--output', '/scan/result.json'])
+            try:
+                run(['docker', 'run', '--rm', '-v', temporary + ':/scan', '-v', 'wyvern-trivy-cache:/root/.cache/trivy', scanner,
+                     'image', '--input', '/scan/image.tar', '--scanners', 'vuln,secret', '--severity', 'HIGH,CRITICAL', '--exit-code', '1', '--no-progress', '--format', 'json', '--output', '/scan/result.json'])
+            finally:
+                # Preserve the scanner's findings even when its gate rejects the image.
+                # The original nonzero exit still propagates and blocks qualification.
+                scan = Path(temporary) / 'result.json'
+                if scan.is_file() and not scan.is_symlink() and scan.stat().st_size <= 16 * 1024**2:
+                    retained_scan = logs / 'image-scan.json'
+                    shutil.copyfile(scan, retained_scan)
+                    evidence[-1]['result'] = retained_scan.relative_to(args.report.parent).as_posix()
+                    evidence[-1]['result_sha256'] = contract.file_digest(retained_scan)
             result = contract.ordinary(Path(temporary), 'result.json', 16 * 1024**2)
             retained_scan = logs / 'image-scan.json'
             shutil.copyfile(result, retained_scan)
