@@ -31,7 +31,7 @@ also exercises the local Kernel/Volt chain and Updater component/recovery tests;
 ## Candidate, evidence, signing and publication
 
 1. Publish compatible qualified Kernel/Volt and Updater releases first. Updater
-   0.6.0 must contain the intended Wyvern public trust pin. The signed Updater
+   0.6.17 must contain the intended Wyvern public trust pin. The signed Updater
    archive is verified using `.release/updater-public-key.pem` before any
    executable dependency is run. None of these operations receives Wyvern's
    private key.
@@ -109,7 +109,7 @@ and `log_sha256`. All paths are bounded ordinary files within the evidence
 bundle. Never manufacture a receipt for an unperformed check.
 
 ```sh
-python3 scripts/verify-qualification.py --assets /path/to/candidate --bundle /path/to/evidence --revision FULL_SHA --tag wyvern-v0.0.6
+python3 scripts/verify-qualification.py --assets /path/to/candidate --bundle /path/to/evidence --revision FULL_SHA --tag wyvern-v0.0.7
 ```
 
 Actual DNS/TLS, real host installation/recovery, operator enrollment, provider

@@ -1,3 +1,7 @@
+Wyvern 0.0.7 pins the verified Updater 0.6.17 installer. Its immutable OCI
+candidate, full integration qualification, signing and anonymous publication
+checks must all complete on the same source revision before stable discovery.
+
 Wyvern 0.0.5 fixes the image identity mismatch that prevented Updater from
 activating 0.0.4. The CLI and admin status now report the package version, and
 release qualification checks both values in the built container.
