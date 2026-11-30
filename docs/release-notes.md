@@ -1,4 +1,6 @@
-Wyvern 0.0.7 pins the verified Updater 0.6.17 installer. Its immutable OCI
+Wyvern 0.0.7 pins the verified Updater 0.6.17 installer and refreshes the
+immutable Node/Alpine base to address musl CVE-2026-107891 and zlib
+CVE-2026-85091. Rejected image findings are retained in CI evidence. Its immutable OCI
 candidate, full integration qualification, signing and anonymous publication
 checks must all complete on the same source revision before stable discovery.
 
