@@ -30,9 +30,10 @@ also exercises the local Kernel/Volt chain and Updater component/recovery tests;
 
 ## Candidate, evidence, signing and publication
 
-1. Publish compatible qualified Kernel/Volt and Updater releases first. Updater
-   0.6.17 must contain the intended Wyvern public trust pin. The signed Updater
-   archive is verified using `.release/updater-public-key.pem` before any
+1. Publish compatible qualified Kernel/Volt and Servitor releases first. The
+   pinned Servitor bridge must contain the intended Wyvern public trust pin.
+   The bridge uses the signed legacy manifest and archive names, verified with
+   `.release/updater-public-key.pem` before any
    executable dependency is run. None of these operations receives Wyvern's
    private key.
 2. On the exact intended `main` commit, dispatch `.github/workflows/candidate.yml`.
