@@ -36,7 +36,7 @@ def unpack(filename, target):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--output',required=True,type=Path);args=parser.parse_args()
-    version=(ROOT/'.release/updater.version').read_text().strip()
+    version=(ROOT/'.release/servitor.version').read_text().strip()
     if not re.fullmatch(r'\d+\.\d+\.\d+',version):raise ValueError('Invalid dependency version')
     tag=(ROOT/'.release/servitor.tag').read_text().strip()
     if tag not in (f'servitor-v{version}',f'updater-v{version}'):raise ValueError('Invalid Servitor release tag')

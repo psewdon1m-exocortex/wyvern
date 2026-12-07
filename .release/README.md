@@ -7,6 +7,7 @@ Exact dependency inputs and policy for release qualification in [wyvern](../READ
 - [policy.json](./policy.json)
 - [trivy.image](./trivy.image)
 - [updater-public-key.pem](./updater-public-key.pem)
-- [updater.version](./updater.version)
+- [servitor.tag](./servitor.tag)
+- [servitor.version](./servitor.version)
 
 [Project documentation](../docs/README.md)
