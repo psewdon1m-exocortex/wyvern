@@ -41,7 +41,7 @@ def build(args):
         raise ValueError('Incomplete qualified Updater bundle')
     public = args.public_key.read_bytes()
     if files['updater/release-trust/wyvern.pem'] != public:
-        raise ValueError('Updater must already pin this Wyvern signing key')
+        raise ValueError('Servitor must already pin this Wyvern signing key')
     capabilities = json.loads(subprocess.check_output([str(args.updater_bundle/'updater-linux-amd64'), 'wyvern', 'capabilities']))
     if capabilities != {'schema': 'exocortex.wyvern.updater.v1', 'api_version': 1}:
         raise ValueError('Updater does not implement Wyvern v1')
