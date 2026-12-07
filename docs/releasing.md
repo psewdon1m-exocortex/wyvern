@@ -25,7 +25,7 @@ For uncommitted development changes use `--working-tree`. Its report records a
 digest of all source bytes and explicitly says `development`; it cannot serve
 as release qualification. Source changes during the run fail the gate. Reports
 and bounded command logs are written to `artifacts/`. `--workspace /path/to/exocortex`
-also exercises the local Kernel/Volt chain and Updater component/recovery tests;
+also exercises the local Kernel/Volt chain and Servitor component/recovery tests;
 `WYVERN_GO` can select the workspace Go executable.
 
 ## Candidate, evidence, signing and publication
@@ -70,7 +70,7 @@ also exercises the local Kernel/Volt chain and Updater component/recovery tests;
    report/evidence. Only then does it clear `prerelease` and move `latest`.
 
 Failed final verification leaves a non-installable prerelease. Discovery and
-explicit updates exclude it. Standalone bootstrap and Updater's embedded
+explicit updates exclude it. Standalone bootstrap and Servitor's embedded
 manifest-install path also query the canonical GitHub release state and reject
 draft/prerelease/unavailable versions. Consequently an initial online install
 needs GitHub release API availability in addition to its signed downloads and

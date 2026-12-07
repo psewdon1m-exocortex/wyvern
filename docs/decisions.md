@@ -2,9 +2,9 @@
 
 The owner accepted the v0.2 plan and authorized development/testing in this conversation on 2026-09-19. This record supplies the decision context required by Part 00; it does not authorize publication or paid provider tests.
 
-1. One reusable Wyvern per host, automatically ensured by an LLM service installer; one reused/installed local Updater owns its lifecycle.
+1. One reusable Wyvern per host, automatically ensured by an LLM service installer; one reused/installed local Servitor owns its lifecycle.
 2. Adapter is the complete named API configuration. Driver is its protocol implementation. Consumers select an Adapter in their own Settings.
-3. Host-wide operations and Adapter/key management belong in the existing Updater TUI, with CLI recovery and machine-readable output. Consumer web processes have no host-wide administrative socket.
+3. Host-wide operations and Adapter/key management belong in the existing Servitor TUI, with CLI recovery and machine-readable output. Consumer web processes have no host-wide administrative socket.
 4. Provider credentials are normally a single API key, stored in Volt and resolved through Kernel. Separate machine identity grants replace the legacy shared token for protected Wyvern values.
 5. Register revision alone is insufficient for secret rotation. Configuration loading checks value versions and activates complete snapshots. Shared global Register rollback is prohibited.
 6. Local UDS connectivity requires no Wyvern domain. Wyvern opens the outgoing provider connection; the provider authenticates the Adapter's API key account/project. Wyvern separately attributes the call to its authenticated internal client.
@@ -12,7 +12,7 @@ The owner accepted the v0.2 plan and authorized development/testing in this conv
 
 The previous no-ACL Kernel behavior remains for unrelated legacy keys during migration. Protected Wyvern keys and aliases are denied to that token as soon as their bindings exist. Installers must provision distinct scoped identities before moving clients; failed authentication is not worked around with a shared provider key.
 
-The typed Updater deployment/update/rollback/repair path is implemented. Its fixed external-state exception is specific to Wyvern: runtime recovery does not roll back global Kernel/Volt. Published, qualified producer releases and an actual host rehearsal remain deployment prerequisites.
+The typed Servitor deployment/update/rollback/repair path is implemented. Its fixed external-state exception is specific to Wyvern: runtime recovery does not roll back global Kernel/Volt. Published, qualified producer releases and an actual host rehearsal remain deployment prerequisites.
 
 On 2026-09-19, after the compliance review, the owner explicitly excluded Settings/Initialize/job-observation/component-update cards and decorative changes from this work because Wyvern is headless. Existing consumer UI is preserved; no Wyvern web UI is introduced. Functional transport, deployment, recovery, security and executable verification remain in scope. This owner instruction supersedes W08 for this implementation increment; it does not authorize expanding consumer privileges.
 

@@ -2,7 +2,7 @@
   "schema": "exocortex.wyvern.exposure.v1",
   "listeners": [
     {"id": "client", "transport": "unix", "path": "/run/wyvern/client.sock", "exposure": "private", "authority": "directory/socket permissions and per-client Bearer identity"},
-    {"id": "admin", "transport": "unix", "path": "/run/wyvern-admin/admin.sock", "exposure": "private", "authority": "root/Updater filesystem boundary; never mounted in consumers"},
+    {"id": "admin", "transport": "unix", "path": "/run/wyvern-admin/admin.sock", "exposure": "private", "authority": "root/Servitor filesystem boundary; never mounted in consumers"},
     {"id": "remote", "transport": "https", "conditional": true, "exposure": "public-authenticated-non-indexable", "authority": "server-managed TLS ingress to client socket only; Bearer required except minimal health"}
   ],
   "routes": [
