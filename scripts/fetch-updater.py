@@ -38,13 +38,16 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--output',required=True,type=Path);args=parser.parse_args()
     version=(ROOT/'.release/updater.version').read_text().strip()
     if not re.fullmatch(r'\d+\.\d+\.\d+',version):raise ValueError('Invalid dependency version')
-    base='https://github.com/psewdon1m-exocortex/servitor/releases/download/updater-v'+version
+    tag=(ROOT/'.release/servitor.tag').read_text().strip()
+    if tag not in (f'servitor-v{version}',f'updater-v{version}'):raise ValueError('Invalid Servitor release tag')
+    base='https://github.com/psewdon1m-exocortex/servitor/releases/download/'+tag
     manifest=verify(fetch(base+'/updater-release.json',65536),fetch(base+'/updater-release.json.sig.json',16384),(ROOT/'.release/updater-public-key.pem').read_bytes())
     if manifest.get('service')!='updater' or manifest.get('schema_version')!=1 or manifest.get('version')!=version:raise ValueError('Updater identity mismatch')
     archive_name='updater-'+version+'-install.tar.gz'
     canonical_url=base+'/'+archive_name
     legacy_url='https://github.com/psewdon1m-exocortex/updater/releases/download/updater-v'+version+'/'+archive_name
-    if manifest.get('installer',{}).get('url') not in (canonical_url,legacy_url):raise ValueError('Servitor asset URL mismatch')
+    urls = (canonical_url, legacy_url) if tag == f'updater-v{version}' else (canonical_url,)
+    if manifest.get('installer',{}).get('url') not in urls:raise ValueError('Servitor asset URL mismatch')
     body=fetch(canonical_url,128*1024**2)
     if hashlib.sha256(body).hexdigest()!=manifest['installer'].get('sha256'):raise ValueError('Updater archive checksum mismatch')
     if args.output.exists(): raise ValueError('Use a new output directory')
