@@ -25,13 +25,13 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: psewdon1m-exocortex/kernel
-          ref: 22d5db8d9a80cd280abc042aaec7220c5d94302b
+          ref: ef127ae53375bf375b0f867117b36e469b00bfe2
           path: workspace/kernel
           persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: psewdon1m-exocortex/volt
-          ref: ee87a3cb8821bbc042f8573bc58bea4d675aeafe
+          ref: e66fcb7b3c39311d42e29e92fd511e29c813bc91
           path: workspace/volt
           persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -43,7 +43,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: psewdon1m-exocortex/laboratory
-          ref: 489ae33ec6529fc8ab844a812f7908d160940dee
+          ref: c8ef436778dbeb21cb09dc30da1525f67b5c5fe6
           path: workspace/laboratory
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
